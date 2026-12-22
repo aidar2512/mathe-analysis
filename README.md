@@ -1,0 +1,52 @@
+# What determines a correct answer on an online mathematics practice platform?
+
+Exploratory analysis, hypothesis testing and simple predictive models on the open **MathE** dataset
+(9,546 answers of 372 students from 8 countries to 833 mathematics questions, 2019–2023).
+
+This repository accompanies the article *"What Determines a Correct Answer on an Online Mathematics Practice Platform?
+Exploratory Analysis and Student-Level Hypothesis Testing of 9,546 Answers from the MathE Dataset"*
+by Aidar Ormokoev (Ala-Too International University, Bishkek, Kyrgyzstan).
+
+**Run it online on Kaggle:** https://www.kaggle.com/code/aidarormokoev/notebookb12c781a01
+
+## Contents
+
+| File | Description |
+|---|---|
+| `mathe_analysis.ipynb` | The full analysis: loading, cleaning, descriptive statistics, figures, hypothesis tests (χ², Spearman, Mann–Whitney) and predictive models (logistic regression, random forest, 5-fold CV and GroupKFold by student) |
+| `requirements.txt` | Python packages needed to run the notebook |
+
+## Data
+
+The dataset is **not** included in this repository. It is publicly available under a CC BY 4.0 licence:
+
+- UCI Machine Learning Repository, dataset 1031: https://archive.ics.uci.edu/dataset/1031
+- Original DOI: https://doi.org/10.34620/dadosipb/PW3OWY
+- Copy on Kaggle (used by the Kaggle notebook): https://www.kaggle.com/datasets/aidarormokoev/mathe-dataset
+
+Dataset article: Azevedo BF, Pacheco MF, Fernandes FP, Pereira AI. *Dataset of mathematics learning and assessment
+of higher education students using the MathE platform.* Data in Brief. 2024;53:110236. https://doi.org/10.1016/j.dib.2024.110236
+
+The notebook first looks for a local CSV file (`./MathE dataset.csv`, `./data/*.csv` or the Kaggle input folder)
+and otherwise downloads the data from UCI (or Zenodo as a fallback).
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook mathe_analysis.ipynb
+```
+
+On Kaggle, add the MathE dataset with *Add Input* or enable *Internet* in the notebook settings, then use *Run All*. The English notebook is stored with the outputs of a full run on the MathE data, so all tables and figures can be viewed without running it; *Run All* reproduces them. All random seeds are fixed at 42.
+
+## Main findings
+
+- No missing values, but 2,083 rows (21.8 %) are exact duplicates consistent with repeated attempts; two questions had contradictory attributes.
+- 46.8 % of answers are correct; advanced questions are answered slightly better than basic ones (50.1 % vs 46.1 %, Cramér's V = 0.031).
+- Country differences are largely driven by repeated attempts and single very active students (V = 0.133 → 0.054 without duplicates).
+- Student activity is not associated with accuracy (Spearman ρ = 0.04, p = 0.49).
+- Question, topic and country features predict correctness only weakly (ROC-AUC ≈ 0.6); adding the student's identity raises it to 0.71.
+
+## Licence
+
+The code in this repository is released under the MIT licence (see `LICENSE`). The MathE dataset is licensed separately under CC BY 4.0 by its authors.
