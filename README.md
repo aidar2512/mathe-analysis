@@ -16,7 +16,7 @@ by Aidar Ormokoev and Mekia Shigute Gaso (Ala-Too International University, Bish
 | `mathe_analysis.ipynb` | The full analysis: loading, cleaning, descriptive statistics, figures, hypothesis tests (χ², Spearman, Mann–Whitney) and predictive models (logistic regression, random forest, 5-fold CV and GroupKFold by student) |
 | `revision_analyses.py` | Analyses added in revision: topics whose 95 % CI excludes the overall share, Kruskal–Wallis test over Portugal, Lithuania and Italy with Holm-corrected pairwise tests, Holm adjustment of the five main tests, cross-validation of M1–M3 without duplicates and with duplicates kept in one fold, Figure S1, and a statsmodels cross-check of the variance components |
 | `mixed_model.R` | Mixed-effects logistic regression (lme4) with crossed random intercepts for student and question: variance shares and likelihood-ratio tests for level, topic and country |
-| `mixed_model_sensitivity.R` | Sensitivity analyses of the mixed model (second revision): refits without duplicate rows, on students and questions with at least ten answers, with the small countries pooled, and on Portugal, Lithuania and Italy only |
+| `mixed_model_sensitivity.R` | Sensitivity analyses of the mixed model: refits without duplicate rows, on students and questions with at least ten answers (with and without duplicates), with the small countries pooled, and on Portugal, Lithuania and Italy only, the last two both on all rows and without duplicates (added in v1.2) |
 | `requirements.txt` | Python packages needed to run the notebook and `revision_analyses.py` |
 
 ## Data

@@ -1,4 +1,4 @@
-# Sensitivity analyses for the mixed-effects model (second revision of the MathE article).
+# Sensitivity analyses for the mixed-effects model (revisions of the MathE article; v1.2 adds section 4c).
 # Run after revision_analyses.py, which writes output/mathe_clean_for_R.csv.
 #   Rscript mixed_model_sensitivity.R
 # Requires R >= 4.0 and the lme4 package.
@@ -53,6 +53,23 @@ d3 <- droplevels(d[d$student_country %in% big, ])
 m_3 <- glmer(correct ~ question_level + topic + student_country + (1 | student_id) + (1 | question_id),
              d3, binomial, control = ctl)
 cat("\n4b. Only Portugal, Lithuania and Italy: LRTs\n"); print(desc(d3)); print(drop1(m_3, test = "Chisq"))
+
+# 4c. The same two country specifications on de-duplicated rows
+dd$country_pooled <- factor(ifelse(dd$student_country %in% big, as.character(dd$student_country), "Other"))
+dd$country_pooled <- relevel(dd$country_pooled, "Portugal")
+m_pool_dd <- glmer(correct ~ question_level + topic + country_pooled + (1 | student_id) + (1 | question_id),
+                   dd, binomial, control = ctl)
+cat("\n4c. De-duplicated rows, small countries pooled as Other: LRTs\n"); print(desc(dd)); print(drop1(m_pool_dd, test = "Chisq"))
+cf <- summary(m_pool_dd)$coefficients; k <- grep("country", rownames(cf))
+print(round(cbind(OR = exp(cf[k, 1]), low = exp(cf[k, 1] - 1.96 * cf[k, 2]), high = exp(cf[k, 1] + 1.96 * cf[k, 2]),
+                  p = cf[k, 4]), 3))
+d3dd <- droplevels(dd[dd$student_country %in% big, ])
+m_3_dd <- glmer(correct ~ question_level + topic + student_country + (1 | student_id) + (1 | question_id),
+                d3dd, binomial, control = ctl)
+cat("\n4c. De-duplicated rows, only Portugal, Lithuania and Italy: LRTs\n"); print(desc(d3dd)); print(drop1(m_3_dd, test = "Chisq"))
+cf <- summary(m_3_dd)$coefficients; k <- grep("country", rownames(cf))
+print(round(cbind(OR = exp(cf[k, 1]), low = exp(cf[k, 1] - 1.96 * cf[k, 2]), high = exp(cf[k, 1] + 1.96 * cf[k, 2]),
+                  p = cf[k, 4]), 3))
 
 # 5. Reduction of the student variance by the fixed effects, from unrounded values
 m1 <- glmer(correct ~ question_level + topic + student_country + (1 | student_id) + (1 | question_id),
